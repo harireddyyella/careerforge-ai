@@ -21,4 +21,5 @@ jobs:
         run: |
           docker run -d --name careerforge-ci -p 127.0.0.1:3000:3000 careerforge-ai:ci
           trap 'docker logs careerforge-ci; docker rm -f careerforge-ci' EXIT
-          curl --retry 10 --retry-connrefused --retry-delay 2 --fail http://127.0.0.1:3000/health
+          curl --retry 15 --retry-all-errors --retry-delay 2 --max-time 5 --fail --show-error http://127.0.0.1:3000/health
+          curl --fail --show-error http://127.0.0.1:3000/

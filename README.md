@@ -2,6 +2,10 @@
 
 A professional resume builder designed for students, freshers, and job seekers. Build a resume in the browser, choose an ATS-friendly single-column template, review your details, compare job-description keywords, and export an A4 PDF.
 
+## Live demo
+
+**[Open the resume builder](https://harireddyyella.github.io/careerforge-ai/)** (GitHub Pages). No installation required. The hosted demo runs the editor, templates, offline writing helper, keyword checklist and PDF export entirely in the browser. Local Ollama AI requires the Node.js backend described below.
+
 ## Features
 
 - Live resume editor and preview with three templates and four accent colours
@@ -64,7 +68,7 @@ npm test
 curl http://localhost:3000/health
 ```
 
-GitHub Actions runs validation, tests and container smoke testing on changes to main and pull requests. Deployment to a cloud provider is not configured yet.
+GitHub Actions runs validation, tests and container smoke testing on changes to main and pull requests. The separate Pages workflow automatically publishes the browser-only demo from the public directory.
 
 ## Architecture
 
@@ -77,4 +81,4 @@ GitHub Actions runs validation, tests and container smoke testing on changes to 
 
 ## Limitations
 
-This is a first portfolio-ready release. There is no authentication, cloud database or hosted public app. Readiness is an editorial heuristic, not a hiring decision or a real ATS test. Job keyword matching is lexical, not semantic. The browser's print dialog handles PDF creation; pagination depends on content length. The local model requires a separate installation and is optional. Don't invent experience or certifications, and review AI-generated drafts before submitting.
+This is a first portfolio-ready release. There is no authentication or cloud database. The public GitHub Pages demo has no AI backend. Readiness is an editorial heuristic, not a hiring decision or a real ATS test. Job keyword matching is lexical, not semantic. The browser's print dialog handles PDF creation; pagination depends on content length. The local model requires a separate installation and is optional. Don't invent experience or certifications, and review AI-generated drafts before submitting.

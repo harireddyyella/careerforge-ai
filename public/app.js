@@ -61,7 +61,7 @@ for(const b of $$('[data-assist]'))b.addEventListener('click',async()=>{
   const draftAtStart=JSON.stringify(resume),oldCover=cover;let generated;
   b.disabled=true;const label=b.textContent;b.textContent='Drafting…';
   try{
-    if(useModel){const result=await fetch('/api/assist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({resume,kind,useModel:true})});const data=await result.json();if(!result.ok)throw Error(data.error||'AI request failed.');generated=data.text;}
+    if(useModel){const result=await fetch('./api/assist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({resume,kind,useModel:true})});const data=await result.json();if(!result.ok)throw Error(data.error||'AI request failed.');generated=data.text;}
     else generated=assist(resume,kind);
     if(draftAtStart!==JSON.stringify(resume)||oldCover!==cover){toast('Draft changed during generation. Please try again.');return;}
     if(kind==='summary')resume.summary=generated;else cover=generated;
@@ -70,4 +70,6 @@ for(const b of $$('[data-assist]'))b.addEventListener('click',async()=>{
 });
 populate();
 if(!stored)$('#save-status').textContent='Fictional example · edit to start';
-fetch('/api/status').then(r=>r.json()).then(d=>{if(d.modelConfigured){$('#use-ai').disabled=false;$('#ai-description').textContent='Optional Ollama model: '+d.model+'. Contact fields excluded from model input.';}}).catch(()=>{});
+if(!location.hostname.endsWith('.github.io'))fetch('./api/status').then(r=>r.json()).then(d=>{if(d.modelConfigured){$('#use-ai').disabled=false;$('#ai-description').textContent='Optional Ollama model: '+d.model+'. Contact fields excluded from model input.';}}).catch(()=>{});
+
+else {$('#ai-description').textContent='Hosted demo: offline writing helper. Run locally to enable Ollama AI.';}
