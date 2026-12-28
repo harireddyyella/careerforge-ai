@@ -1,0 +1,14 @@
+{
+  "name": "careerforge-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A privacy-conscious AI-assisted professional resume builder",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check public/app.js && node --check public/engine.js"
+  },
+  "engines": { "node": ">=22" }
+}

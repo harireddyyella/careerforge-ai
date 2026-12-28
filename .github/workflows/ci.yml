@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check
+      - run: npm test
+      - name: Build Docker image
+        run: docker build -t careerforge-ai:ci .
+      - name: Smoke test container
+        run: |
+          docker run -d --name careerforge-ci -p 127.0.0.1:3000:3000 careerforge-ai:ci
+          trap 'docker logs careerforge-ci; docker rm -f careerforge-ci' EXIT
+          curl --retry 10 --retry-connrefused --retry-delay 2 --fail http://127.0.0.1:3000/health

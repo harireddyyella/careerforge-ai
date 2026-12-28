@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7f9">
+<title>CareerForge AI — Resume Studio</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="CareerForge AI home"><span class="brand-mark">CF<span>✦</span></span><span>careerforge<span class="brand-ai">.ai</span></span></a>
+  <div class="header-actions"><span id="save-status" class="save"><span class="dot"></span> Draft saved locally</span><button class="button primary" id="download">↓ &nbsp; Export PDF</button></div>
+</header>
+<main class="workspace">
+  <aside class="editor">
+    <div class="editor-heading"><div class="eyebrow">RESUME STUDIO</div><h1>Build your next step.</h1><p>Create a polished resume that reflects your actual experience.</p><div class="actions"><button class="button small" id="sample">Load example</button><button class="button small" id="reset">New resume</button></div></div>
+    <nav class="tabs" aria-label="Editor sections"><button data-tab="content" class="active" aria-pressed="true">Content</button><button data-tab="design" aria-pressed="false">Design</button><button data-tab="review" aria-pressed="false">Review</button></nav>
+    <div class="tab-panel" id="content">
+      <section class="form-section">
+        <div class="section-title"><span class="section-icon">◎</span><h2>Personal information</h2></div>
+        <div class="form-grid"><label>Full name<input data-field="name" placeholder="Your full name"></label><label>Target role<input data-field="role" placeholder="e.g. DevOps Engineer"></label><label>Email<input data-field="email" type="email" placeholder="you@example.com"></label><label>Phone<input data-field="phone" type="tel" placeholder="+91 ..."></label><label>Location<input data-field="location" placeholder="City, India"></label><label>Portfolio / GitHub<input data-field="links" placeholder="github.com/username"></label></div>
+      </section>
+      <section class="form-section">
+        <div class="section-title"><span class="section-icon">✦</span><h2>Professional summary</h2></div>
+        <label class="sr-only" for="summary">Professional summary</label><textarea id="summary" data-field="summary" rows="5" placeholder="Write a short introduction showcasing your experience."></textarea>
+        <button class="button ai" data-assist="summary">✦ &nbsp; Generate summary</button>
+      </section>
+      <section class="form-section"><div class="section-title"><span class="section-icon">#</span><h2>Skills</h2></div><label>Skills, separated by commas<textarea data-field="skills" rows="3" placeholder="Linux, Python, Docker, Git"></textarea></label></section>
+      <section class="form-section"><div class="section-title"><span class="section-icon">◇</span><h2>Education</h2></div><label>Degree, institution &amp; dates<textarea data-field="education" rows="4" placeholder="B.Tech in CSE | College name | 2026"></textarea></label></section>
+      <section class="form-section"><div class="section-title"><span class="section-icon">▤</span><h2>Experience</h2></div><label>Roles, dates and achievements<textarea data-field="experience" rows="6" placeholder="Role | Company | Dates&#10;- Describe your achievements"></textarea></label></section>
+      <section class="form-section"><div class="section-title"><span class="section-icon">⌘</span><h2>Projects</h2></div><label>Project names, technologies and outcomes<textarea data-field="projects" rows="6" placeholder="Project | Tech stack&#10;- What you built and how"></textarea></label></section>
+      <section class="form-section"><div class="section-title"><span class="section-icon">✓</span><h2>Certifications</h2></div><label>Credentials only if earned<textarea data-field="certifications" rows="3" placeholder="Certification | Issuer | Year"></textarea></label></section>
+    </div>
+    <div class="tab-panel" id="design" hidden>
+      <section class="form-section"><div class="section-title"><h2>Choose a template</h2></div><div class="templates"><button class="template" data-template="classic" aria-pressed="true"><span class="mini classic"></span><strong>Classic</strong><small>Traditional &amp; clean</small></button><button class="template" data-template="modern" aria-pressed="false"><span class="mini modern"></span><strong>Modern</strong><small>Bold, refined headings</small></button><button class="template" data-template="minimal" aria-pressed="false"><span class="mini minimal"></span><strong>Minimal</strong><small>Elegant &amp; compact</small></button></div></section>
+      <section class="form-section"><div class="section-title"><h2>Accent colour</h2></div><div class="swatches" aria-label="Accent colour"><button class="swatch navy" data-color="#21354c" aria-label="Navy" aria-pressed="true"></button><button class="swatch teal" data-color="#126a65" aria-label="Teal" aria-pressed="false"></button><button class="swatch blue" data-color="#3158a3" aria-label="Blue" aria-pressed="false"></button><button class="swatch charcoal" data-color="#333333" aria-label="Charcoal" aria-pressed="false"></button></div></section>
+    </div>
+    <div class="tab-panel" id="review" hidden>
+      <section class="form-section"><div class="section-title"><h2>Resume readiness</h2></div><p class="help">An editorial checklist, not a prediction from an employer's ATS.</p><div class="checklist" id="checklist"></div></section>
+      <section class="form-section"><div class="section-title"><h2>Target job description</h2></div><label>Paste a job description<textarea data-field="job" rows="7" placeholder="Paste the job requirements to compare keywords."></textarea></label><div id="keyword-result"></div></section>
+      <section class="form-section"><div class="section-title"><h2>Cover letter</h2></div><button class="button ai" data-assist="cover">✦ &nbsp; Draft cover letter</button><label class="sr-only" for="cover-output">Cover letter draft</label><textarea id="cover-output" rows="10" placeholder="Your draft will appear here. Review it before using."></textarea><button class="button small" id="copy-cover">Copy draft</button></section>
+    </div>
+    <div class="assistant-settings"><div><strong>Writing assistant</strong><p id="ai-description">Offline writing helper available.</p></div><label class="toggle" for="use-ai"><input type="checkbox" id="use-ai" disabled><span>Local AI</span></label></div>
+  </aside>
+  <section class="preview-pane" aria-label="Resume preview">
+    <div class="preview-header"><div><strong>Live preview</strong><span id="template-label">Classic · A4</span></div><div class="preview-score"><div class="ring" id="score-ring"><b id="score-value">0</b></div><div><strong>Resume readiness</strong><small id="score-label">Start filling your details</small></div></div></div>
+    <div class="paper-wrap"><article class="paper classic" id="paper" aria-label="Resume document"></article></div>
+    <div class="preview-footer"><span>Editable draft · A4 print layout</span><button id="open-review" class="link-button">Review resume →</button></div>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
