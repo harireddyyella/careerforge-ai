@@ -1,6 +1,6 @@
 # CareerForge AI
 
-A professional resume builder designed for students, freshers, and job seekers. Build a resume in the browser, choose an ATS-friendly single-column template, review your details, compare job-description keywords, and export an A4 PDF.
+A professional resume builder designed for students, freshers, and job seekers. Build a resume in the browser, choose from 16 single- and two-column templates, review your details, compare job-description keywords, and export an A4 PDF.
 
 ## Live demo
 
@@ -8,7 +8,9 @@ A professional resume builder designed for students, freshers, and job seekers. 
 
 ## Features
 
-- Live resume editor and preview with three templates and four accent colours
+- Live resume editor and gallery with 16 templates, accent colours and fictional example resumes for each design
+- Twelve single-column and four two-column layouts, including fresher, technical, executive, academic and creative designs
+- Switch templates without changing your resume content, or explicitly load a sample to start over
 - Personal information, skills, education, projects, experience and certifications
 - Browser-local draft storage; no sign-up or database
 - Offline writing helper for summaries and cover letters
@@ -27,7 +29,7 @@ cd careerforge-ai
 npm start
 ```
 
-Open http://localhost:3000. A fictional example is shown initially. Select **New resume** to start from a blank draft.
+Open http://localhost:3000. A fictional example is shown initially. Select **Browse 16 templates** to explore the designs, or load the selected design’s example from the Design tab. Select **New resume** to start from a blank draft.
 
 ## Enable local AI (optional)
 
@@ -81,4 +83,4 @@ GitHub Actions runs validation, tests and container smoke testing on changes to 
 
 ## Limitations
 
-This is a first portfolio-ready release. There is no authentication or cloud database. The public GitHub Pages demo has no AI backend. Readiness is an editorial heuristic, not a hiring decision or a real ATS test. Job keyword matching is lexical, not semantic. The browser's print dialog handles PDF creation; pagination depends on content length. The local model requires a separate installation and is optional. Don't invent experience or certifications, and review AI-generated drafts before submitting.
+Single-column templates are usually the safer choice for ATS parsing; two-column layouts are available for visual presentation. There is no authentication or cloud database. The public GitHub Pages demo has no AI backend. Readiness is an editorial heuristic, not a hiring decision or a real ATS test. Job keyword matching is lexical, not semantic. The browser's print dialog handles PDF creation; pagination depends on content length. The local model requires a separate installation and is optional. Don't invent experience or certifications, and review AI-generated drafts before submitting.

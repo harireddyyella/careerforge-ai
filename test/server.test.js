@@ -16,6 +16,7 @@ test('HTTP handler: health, assets, API and missing paths',async ()=>{
   assert.deepEqual((await call(handler,'/health')).json(),{status:'ok'});
   const html=await call(handler,'/');assert.equal(html.status,200);assert.match(html.body,/CareerForge AI/);
   assert.equal((await call(handler,'/styles.css')).status,200);
+  assert.equal((await call(handler,'/templates.js?v=2')).status,200);
   assert.equal((await call(handler,'/missing')).status,404);
   const draft=(await send('/api/assist',{kind:'summary',resume:{role:'Developer',skills:'Git'}})).json();
   assert.equal(draft.mode,'offline');assert.match(draft.text,/Git/);

@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f7f9">
-<title>CareerForge AI — Resume Studio</title><link rel="stylesheet" href="./styles.css">
+<title>CareerForge AI — Resume Studio</title><link rel="stylesheet" href="./styles.css?v=2">
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="./" aria-label="CareerForge AI home"><span class="brand-mark">CF<span>✦</span></span><span>careerforge<span class="brand-ai">.ai</span></span></a>
-  <div class="header-actions"><span id="save-status" class="save"><span class="dot"></span> Draft saved locally</span><button class="button primary" id="download">↓ &nbsp; Export PDF</button></div>
+  <div class="header-actions"><span id="save-status" class="save"><span class="dot"></span> Draft saved locally</span><button class="button gallery-top" data-gallery>▤ Templates</button><button class="button primary" id="download">↓ &nbsp; Export PDF</button></div>
 </header>
 <main class="workspace">
   <aside class="editor">
-    <div class="editor-heading"><div class="eyebrow">RESUME STUDIO</div><h1>Build your next step.</h1><p>Create a polished resume that reflects your actual experience.</p><div class="actions"><button class="button small" id="sample">Load example</button><button class="button small" id="reset">New resume</button></div></div>
+    <div class="editor-heading"><div class="eyebrow">RESUME STUDIO</div><h1>Build your next step.</h1><p>Choose from 16 professional designs, then tailor your resume to your next role.</p><div class="actions"><button class="button small" data-gallery>Browse 16 templates</button><button class="button small" id="sample">Load example</button><button class="button small" id="reset">New resume</button></div></div>
     <nav class="tabs" aria-label="Editor sections"><button data-tab="content" class="active" aria-pressed="true">Content</button><button data-tab="design" aria-pressed="false">Design</button><button data-tab="review" aria-pressed="false">Review</button></nav>
     <div class="tab-panel" id="content">
       <section class="form-section">
@@ -31,7 +31,7 @@
       <section class="form-section"><div class="section-title"><span class="section-icon">✓</span><h2>Certifications</h2></div><label>Credentials only if earned<textarea data-field="certifications" rows="3" placeholder="Certification | Issuer | Year"></textarea></label></section>
     </div>
     <div class="tab-panel" id="design" hidden>
-      <section class="form-section"><div class="section-title"><h2>Choose a template</h2></div><div class="templates"><button class="template" data-template="classic" aria-pressed="true"><span class="mini classic"></span><strong>Classic</strong><small>Traditional &amp; clean</small></button><button class="template" data-template="modern" aria-pressed="false"><span class="mini modern"></span><strong>Modern</strong><small>Bold, refined headings</small></button><button class="template" data-template="minimal" aria-pressed="false"><span class="mini minimal"></span><strong>Minimal</strong><small>Elegant &amp; compact</small></button></div></section>
+      <section class="form-section"><div class="section-title"><h2>Professional templates</h2><button class="link-button" data-gallery>View gallery ↗</button></div><p class="help">Switch designs without changing your resume content. Each design has a fictional sample.</p><div class="templates" id="template-grid"></div><button class="button example-action" id="load-design-example">Load example for selected design</button></section>
       <section class="form-section"><div class="section-title"><h2>Accent colour</h2></div><div class="swatches" aria-label="Accent colour"><button class="swatch navy" data-color="#21354c" aria-label="Navy" aria-pressed="true"></button><button class="swatch teal" data-color="#126a65" aria-label="Teal" aria-pressed="false"></button><button class="swatch blue" data-color="#3158a3" aria-label="Blue" aria-pressed="false"></button><button class="swatch charcoal" data-color="#333333" aria-label="Charcoal" aria-pressed="false"></button></div></section>
     </div>
     <div class="tab-panel" id="review" hidden>
@@ -47,7 +47,8 @@
     <div class="preview-footer"><span>Editable draft · A4 print layout</span><button id="open-review" class="link-button">Review resume →</button></div>
   </section>
 </main>
+<dialog id="gallery" aria-labelledby="gallery-title"><div class="gallery-head"><div><h2 id="gallery-title">Find your resume template</h2><p>16 professional layouts · select one to preview your own content.</p></div><button id="close-gallery" class="button" aria-label="Close template gallery">✕</button></div><div class="gallery-filters" aria-label="Filter templates"><button class="button small" data-filter="All" aria-pressed="true">All 16</button><button class="button small" data-filter="Single column" aria-pressed="false">Single column</button><button class="button small" data-filter="Two column" aria-pressed="false">Two column</button></div><div id="gallery-grid" class="gallery-grid"></div></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=2"></script>
 </body>
 </html>

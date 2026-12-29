@@ -44,7 +44,7 @@ export function makeHandler({modelName=model,ollamaUrl=endpoint,fetchModel=fetch
       }catch{return json(res,400,{error:'Invalid JSON request'});}
     }
     if(req.method!=='GET'&&req.method!=='HEAD')return json(res,405,{error:'Method not allowed'});
-    const assets={'/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.js':'app.js','/engine.js':'engine.js'};
+    const assets={'/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.js':'app.js','/engine.js':'engine.js','/templates.js':'templates.js'};
     if(!Object.hasOwn(assets,path))return json(res,404,{error:'Not found'});
     try{
       const file=resolve(root,'public',assets[path]);const data=await readFile(file);

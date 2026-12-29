@@ -1,29 +1,33 @@
 import {blank,example,normalize,analyze,assist} from './engine.js';
+import {templates,templateById,sectionOrder,primarySections,supportingSections} from './templates.js?v=2';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const storageKey='careerforge.v1';
-const styles=['classic','modern','minimal'],colors=['#21354c','#126a65','#3158a3','#333333'];
+const styles=templates.map(t=>t.id),colors=['#21354c','#126a65','#3158a3','#333333','#754e4a','#674d89','#B04B39','#875d47',...templates.map(t=>t.color)];
 let resume={...example},template='classic',color=colors[0],cover='',timer;
 let stored=false;
 try{const raw=localStorage.getItem(storageKey);if(raw){const data=JSON.parse(raw);resume=normalize(data.resume);template=styles.includes(data.template)?data.template:'classic';color=colors.includes(data.color)?data.color:colors[0];cover=typeof data.cover==='string'?data.cover:'';stored=true;}}catch{}
 function toast(msg){const node=$('#toast');node.textContent=msg;node.classList.add('visible');clearTimeout(timer);timer=setTimeout(()=>node.classList.remove('visible'),4200);}
 function element(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
 function save(){try{localStorage.setItem(storageKey,JSON.stringify({resume,template,color,cover}));$('#save-status').textContent='✓ Draft saved locally';}catch{$('#save-status').textContent='Draft not saved — storage unavailable';}}
-function section(paper,title,body,lines=false){if(!body.trim())return;const s=element('section');s.append(element('h3',title));if(lines){for(const line of body.split('\n')){if(!line.trim()){s.append(element('div',undefined,'line-gap'));continue;}const isBullet=/^[-•]\s*/.test(line);s.append(element('div',isBullet?'• '+line.replace(/^[-•]\s*/, ''):line,'resume-line'+(isBullet?' bullet':'')));}}else s.append(element('p',body));paper.append(s);}
-function render(){
-  const paper=$('#paper');paper.className='paper '+template;paper.style.setProperty('--accent',color);paper.replaceChildren();
+function section(paper,title,body,lines=false,key=''){if(!body.trim())return;const s=element('section',undefined,'resume-section section-'+key);s.append(element('h3',title));if(lines){for(const line of body.split('\n')){if(!line.trim()){s.append(element('div',undefined,'line-gap'));continue;}const isBullet=/^[-•]\s*/.test(line);s.append(element('div',isBullet?'• '+line.replace(/^[-•]\s*/, ''):line,'resume-line'+(isBullet?' bullet':'')));}}else s.append(element('p',body));paper.append(s);}
+const titles={summary:'Professional Summary',skills:'Skills',experience:'Experience',projects:'Projects',education:'Education',certifications:'Certifications'};
+function renderDocument(paper,data,style,accent){
+  paper.className='paper '+style;paper.style.setProperty('--accent',accent);paper.replaceChildren();
   const header=element('header',undefined,'resume-head');
-  header.append(element('h2',resume.name.trim()||'Your Name'),element('p',resume.role.trim()||'Your target role','role'));
+  header.append(element('h2',data.name.trim()||'Your Name'),element('p',data.role.trim()||'Your target role','role'));
   const contact=element('div',undefined,'contact');
-  for(const item of [resume.email,resume.phone,resume.location,resume.links].filter(x=>x.trim()))contact.append(element('span',item));
+  for(const item of [data.email,data.phone,data.location,data.links].filter(x=>x.trim()))contact.append(element('span',item));
   header.append(contact);paper.append(header);
-  section(paper,'Professional Summary',resume.summary);
-  section(paper,'Skills',resume.skills);
-  section(paper,'Experience',resume.experience,true);
-  section(paper,'Projects',resume.projects,true);
-  section(paper,'Education',resume.education,true);
-  section(paper,'Certifications',resume.certifications,true);
-  if(![resume.summary,resume.skills,resume.experience,resume.projects,resume.education,resume.certifications].some(x=>x.trim()))paper.append(element('div','Your resume content will appear here as you fill in the editor.','empty-preview'));
-  $('#template-label').textContent=template[0].toUpperCase()+template.slice(1)+' · A4';
+  const add=(container,key)=>section(container,titles[key],data[key],!['summary','skills'].includes(key),key);
+  if(templateById(style).category==='Two column'){
+    const columns=element('div',undefined,'resume-columns'),main=element('div',undefined,'resume-main'),side=element('div',undefined,'resume-side');
+    primarySections.forEach(k=>add(main,k));supportingSections.forEach(k=>add(side,k));columns.append(main,side);paper.append(columns);
+  }else sectionOrder(style).forEach(k=>add(paper,k));
+  if(![data.summary,data.skills,data.experience,data.projects,data.education,data.certifications].some(x=>x.trim()))paper.append(element('div','Your resume content will appear here as you fill in the editor.','empty-preview'));
+}
+function render(){
+  renderDocument($('#paper'),resume,template,color);
+  $('#template-label').textContent=templateById(template).name+' · A4';
   const result=analyze(resume);
   $('#score-value').textContent=result.score;
   $('#score-ring').style.setProperty('--score',result.score+'%');
@@ -44,10 +48,28 @@ function populate(){for(const input of $$('[data-field]'))input.value=resume[inp
 function tab(name){for(const b of $$('[data-tab]')){b.classList.toggle('active',b.dataset.tab===name);b.setAttribute('aria-pressed',b.dataset.tab===name);}for(const p of $$('.tab-panel'))p.hidden=p.id!==name;}
 for(const el of $$('[data-field]'))el.addEventListener('input',()=>{resume[el.dataset.field]=el.value;render();save();});
 for(const b of $$('[data-tab]'))b.addEventListener('click',()=>tab(b.dataset.tab));
-for(const b of $$('[data-template]'))b.addEventListener('click',()=>{template=b.dataset.template;render();save();});
+function chooseTemplate(id){template=id;color=templateById(id).color;render();save();}
+function loadExample(id=template){if(!confirm('Replace your current draft with this fictional example resume?'))return;resume={...templateById(id).example};cover='';chooseTemplate(id);populate();save();toast('Example loaded. Replace the fictional details with your own.');}
+function renderGallery(target,filter='All',modal=false){
+  target.replaceChildren();
+  for(const t of templates.filter(t=>filter==='All'||t.category===filter)){
+    const b=element('button',undefined,'template');b.type='button';b.dataset.template=t.id;b.setAttribute('aria-pressed',String(t.id===template));
+    const preview=element('div',undefined,'template-preview');preview.setAttribute('aria-hidden','true');const miniature=element('article');renderDocument(miniature,t.example,t.id,t.color);preview.append(miniature);
+    b.append(preview,element('strong',t.name),element('small',modal?t.example.role:t.category));
+    b.title=t.description;b.addEventListener('click',()=>{chooseTemplate(t.id);if(modal){$('#gallery').close();tab('design');}if(innerWidth<=900)$('#paper').scrollIntoView({behavior:'smooth',block:'start'});});
+    target.append(b);
+  }
+}
+function filterGallery(value){for(const b of $$('[data-filter]'))b.setAttribute('aria-pressed',String(b.dataset.filter===value));renderGallery($('#gallery-grid'),value,true);}
+renderGallery($('#template-grid'));filterGallery('All');
+for(const b of $$('[data-filter]'))b.addEventListener('click',()=>filterGallery(b.dataset.filter));
+for(const b of $$('[data-gallery]'))b.addEventListener('click',()=>{$('#gallery').showModal();});
+$('#close-gallery').addEventListener('click',()=>$('#gallery').close());
+$('#load-design-example').addEventListener('click',()=>loadExample());
+
 for(const b of $$('[data-color]'))b.addEventListener('click',()=>{color=b.dataset.color;render();save();});
 $('#open-review').addEventListener('click',()=>{tab('review');if(window.innerWidth<=900)document.querySelector('.editor-heading').scrollIntoView({behavior:'smooth'});});
-$('#sample').addEventListener('click',()=>{if(!confirm('Replace the current draft with fictional example content?'))return;resume={...example};cover='';populate();save();toast('Fictional example loaded. Replace all details with your own.');});
+$('#sample').addEventListener('click',()=>loadExample());
 $('#reset').addEventListener('click',()=>{if(!confirm('Clear the current resume and cover letter?'))return;resume={...blank};cover='';populate();tab('content');save();toast('New resume started.');});
 $('#download').addEventListener('click',()=>{if(!resume.name.trim()){toast('Add your name before exporting.');return;}window.print();});
 $('#cover-output').addEventListener('input',e=>{cover=e.target.value;save();});
